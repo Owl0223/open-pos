@@ -10,7 +10,8 @@
 
 #define AppName "RunicDevs Open POS"
 #define DataDir "{commonappdata}\RunicDevs Open POS"
-#define DbArg "--db ""{commonappdata}\RunicDevs Open POS\open-pos.db"""
+; Plain path; each Parameters line quotes it itself ("" is an escaped quote there).
+#define DbPath "{commonappdata}\RunicDevs Open POS\open-pos.db"
 
 [Setup]
 AppId={{6F1E2C7A-3B9D-4E52-9A41-2D7C8B0F5E13}
@@ -55,20 +56,20 @@ Source: "..\..\LICENSE"; DestDir: "{app}"; DestName: "LICENSE.txt"; Flags: ignor
 
 [Icons]
 ; Starts the server (if it isn't already) and opens the register in the browser.
-Name: "{group}\{#AppName}"; Filename: "{app}\open-pos.exe"; Parameters: "{#DbArg} --open"; WorkingDir: "{#DataDir}"; Comment: "Open the register"
+Name: "{group}\{#AppName}"; Filename: "{app}\open-pos.exe"; Parameters: "--db ""{#DbPath}"" --open"; WorkingDir: "{#DataDir}"; Comment: "Open the register"
 Name: "{group}\Uninstall {#AppName}"; Filename: "{uninstallexe}"
-Name: "{autodesktop}\{#AppName}"; Filename: "{app}\open-pos.exe"; Parameters: "{#DbArg} --open"; WorkingDir: "{#DataDir}"; Tasks: desktopicon
-Name: "{commonstartup}\{#AppName} server"; Filename: "{app}\open-pos.exe"; Parameters: "{#DbArg}"; WorkingDir: "{#DataDir}"; Tasks: autostart; Flags: runminimized
+Name: "{autodesktop}\{#AppName}"; Filename: "{app}\open-pos.exe"; Parameters: "--db ""{#DbPath}"" --open"; WorkingDir: "{#DataDir}"; Tasks: desktopicon
+Name: "{commonstartup}\{#AppName} server"; Filename: "{app}\open-pos.exe"; Parameters: "--db ""{#DbPath}"""; WorkingDir: "{#DataDir}"; Tasks: autostart; Flags: runminimized
 
 [Run]
 Filename: "{sys}\netsh.exe"; Parameters: "advfirewall firewall add rule name=""{#AppName}"" dir=in action=allow program=""{app}\open-pos.exe"" enable=yes profile=private,domain"; Flags: runhidden; Tasks: firewall
-Filename: "{app}\open-pos.exe"; Parameters: "{#DbArg} --open"; WorkingDir: "{#DataDir}"; Description: "Start {#AppName} now"; Flags: postinstall nowait skipifsilent
+Filename: "{app}\open-pos.exe"; Parameters: "--db ""{#DbPath}"" --open"; WorkingDir: "{#DataDir}"; Description: "Start {#AppName} now"; Flags: postinstall nowait skipifsilent
 
 [UninstallRun]
 Filename: "{sys}\netsh.exe"; Parameters: "advfirewall firewall delete rule name=""{#AppName}"""; Flags: runhidden; RunOnceId: "RemoveFirewallRule"
 
 [Messages]
-FinishedLabel=Setup has installed [name] on your computer.%n%nSign in as Admin with PIN 1234, then change the PIN under Settings → Staff. Your data is kept in C:\ProgramData\RunicDevs Open POS.
+FinishedLabel=Setup has installed [name] on your computer.%n%nSign in as Admin with PIN 1234, then change the PIN under Settings > Staff. Your data is kept in C:\ProgramData\RunicDevs Open POS.
 
 [Code]
 const
