@@ -1,5 +1,7 @@
 # RunicDevs Open POS
 
+[Download](https://github.com/Owl0223/open-pos/releases/latest) · [Report a bug](https://github.com/Owl0223/open-pos/issues) · [Contribute](#contributing)
+
 A fast, self-hosted point-of-sale system for cafés, shops and small supermarkets.
 
 It's a single Rust binary with the web UI built in, and SQLite for storage. There's no cloud account and no subscription, and you don't need to set up a database server. Run it on any computer in the shop, then open it in a browser on the counter PC, a tablet or a second till.
@@ -30,14 +32,18 @@ It's a single Rust binary with the web UI built in, and SQLite for storage. Ther
 
 ## Install
 
-Download the installer for your system from the releases page:
+**[Download the latest release](https://github.com/Owl0223/open-pos/releases/latest)**. Direct links for v0.2.0:
 
-| System | File | What it sets up |
+| System | Download | What it sets up |
 |---|---|---|
-| **macOS** 13+ (Apple silicon and Intel) | `RunicDevs-Open-POS-<version>-macos-universal.dmg` | Drag **RunicDevs Open POS** to Applications. Opening it starts the server and opens the register; quitting it stops the server. App menu → *Start at Login* keeps it running on a till Mac. Data lives in `~/Library/Application Support/RunicDevs Open POS`. |
-| **Windows** 10/11 x64 | `RunicDevs-Open-POS-<version>-windows-x64-setup.exe` | Start-menu and desktop shortcuts, optional start-with-Windows, and a firewall rule so other tills can connect. Data lives in `C:\ProgramData\RunicDevs Open POS`. |
-| **Debian / Ubuntu / Raspberry Pi OS** | `runicdevs-open-pos_<version>_amd64.deb` / `_arm64.deb` | A hardened systemd service on port 80 under its own `openpos` user, plus a desktop launcher. Data lives in `/var/lib/open-pos`. |
-| Anything else | `open-pos-<version>-<platform>.tar.gz` / `.zip` | Just the binary. Run it anywhere. |
+| **macOS** 13+ (Apple silicon and Intel) | [RunicDevs-Open-POS-0.2.0-macos-universal.dmg](https://github.com/Owl0223/open-pos/releases/download/v0.2.0/RunicDevs-Open-POS-0.2.0-macos-universal.dmg) | Drag **RunicDevs Open POS** to Applications. Opening it starts the server and opens the register; quitting it stops the server. App menu → *Start at Login* keeps it running on a till Mac. |
+| **Windows** 10/11 x64 | [RunicDevs-Open-POS-0.2.0-windows-x64-setup.exe](https://github.com/Owl0223/open-pos/releases/download/v0.2.0/RunicDevs-Open-POS-0.2.0-windows-x64-setup.exe) | Start-menu and desktop shortcuts, optional start-with-Windows, and a firewall rule so other tills can connect. |
+| **Debian / Ubuntu** (x64) | [runicdevs-open-pos_0.2.0_amd64.deb](https://github.com/Owl0223/open-pos/releases/download/v0.2.0/runicdevs-open-pos_0.2.0_amd64.deb) | A hardened systemd service on port 80 under its own `openpos` user, plus a desktop launcher. |
+| **Raspberry Pi OS / ARM Linux** | [runicdevs-open-pos_0.2.0_arm64.deb](https://github.com/Owl0223/open-pos/releases/download/v0.2.0/runicdevs-open-pos_0.2.0_arm64.deb) | Same as above, for 64-bit ARM. |
+
+Just the binary, no installer: [macOS](https://github.com/Owl0223/open-pos/releases/download/v0.2.0/open-pos-0.2.0-macos-universal.tar.gz) · [Windows](https://github.com/Owl0223/open-pos/releases/download/v0.2.0/open-pos-0.2.0-windows-x64.zip) · [Linux x64](https://github.com/Owl0223/open-pos/releases/download/v0.2.0/open-pos-0.2.0-x86_64-linux.tar.gz) · [Linux ARM](https://github.com/Owl0223/open-pos/releases/download/v0.2.0/open-pos-0.2.0-aarch64-linux.tar.gz) · [SHA-256 checksums](https://github.com/Owl0223/open-pos/releases/download/v0.2.0/SHA256SUMS.txt)
+
+Data lives in `~/Library/Application Support/RunicDevs Open POS` (macOS), `C:\ProgramData\RunicDevs Open POS` (Windows) or `/var/lib/open-pos` (Linux).
 
 After installing, the register opens at **http://localhost**. Other devices use the network address printed in the log.
 
@@ -155,6 +161,22 @@ The data layer uses sqlx, so moving to PostgreSQL for multi-store setups mostly 
 - Offline mode for tills (service worker + sync)
 - Multi-store with PostgreSQL
 - More terminal providers behind the same interface (Adyen, SumUp, Razorpay/Pine Labs for India)
+
+## Contributing
+
+Contributions are welcome, whether code, bug reports, translations, or testing with real hardware.
+
+1. Look at the [open issues](https://github.com/Owl0223/open-pos/issues), or open one to discuss what you'd like to change.
+2. Fork the repo and create a branch.
+3. Run `cargo fmt`, `cargo clippy --all-targets -- -D warnings` and `cargo test` before opening a pull request.
+4. For UI changes, `OPEN_POS_WEB_DIR=web cargo run -- --db data/dev.db` serves the frontend from disk, so you can edit and refresh.
+
+Areas where help is especially useful:
+- Testing with real receipt printers, cash drawers and card terminals
+- More card terminal providers (Adyen, SumUp, Razorpay, Pine Labs)
+- Product variants and modifiers (sizes, milk options)
+- Customers and loyalty
+- Translations
 
 ## License
 
