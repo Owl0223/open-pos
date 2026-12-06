@@ -1,0 +1,32 @@
+[package]
+name = "runicdevs-open-pos"
+version = "0.2.0"
+edition = "2024"
+description = "RunicDevs Open POS: a fast, self-hosted point-of-sale system for cafes, shops and supermarkets"
+authors = ["RunicDevs"]
+homepage = "https://runicdevs.com"
+license = "MIT"
+readme = "README.md"
+
+[[bin]]
+name = "open-pos"
+path = "src/main.rs"
+
+[dependencies]
+axum = "0.8"
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "signal", "time", "net", "fs", "process", "io-util"] }
+sqlx = { version = "0.8", default-features = false, features = ["runtime-tokio", "sqlite", "derive"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+argon2 = "0.5"
+rand_core = { version = "0.6", features = ["getrandom"] }
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+
+[build-dependencies]
+winresource = "0.1"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = true

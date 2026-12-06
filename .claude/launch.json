@@ -1,0 +1,12 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "open-pos",
+      "runtimeExecutable": "cargo",
+      "runtimeArgs": ["run", "--release", "--", "--port", "7700", "--db", "data/dev.db"],
+      "env": { "OPEN_POS_WEB_DIR": "web" },
+      "port": 7700
+    }
+  ]
+}
